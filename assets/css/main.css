@@ -11,24 +11,29 @@
 
 * { box-sizing: border-box; }
 html { background: var(--paper); scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); font: 17px/1.72 Georgia, "Times New Roman", serif; }
+body { margin: 0; color: var(--ink); font: 17px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
 .skip-link { position: fixed; left: 16px; top: -100px; padding: 8px 16px; z-index: 20; background: var(--paper); }
 .skip-link:focus { top: 12px; }
 .site-shell { width: min(var(--measure), calc(100% - 40px)); margin: 0 auto; }
-main { min-height: 65vh; padding: 40px 0 56px; }
-.home-profile { padding: 0 0 36px; }
+.site-header { padding: 18px 0; border-bottom: 1px solid var(--line); }
+.site-header nav { display: flex; justify-content: flex-end; gap: 28px; font-size: 15px; }
+.site-header a { color: var(--muted); text-decoration: none; }
+.site-header a:hover, .site-header a[aria-current="page"] { color: var(--ink); }
+main { padding: 32px 0 40px; }
+.home-profile { padding: 0 0 32px; }
 .profile { text-align: center; font-family: system-ui, sans-serif; }
-.profile-avatar { display: block; width: 144px; height: 144px; margin: 0 auto 20px; border-radius: 50%; object-fit: cover; }
-.profile-name { max-width: 550px; margin: 0 auto 6px; font-size: 28px; font-weight: 650; line-height: 1.25; letter-spacing: -.035em; text-wrap: balance; }
-.profile-handle { display: inline-block; margin-top: 6px; color: var(--link); font-size: 15px; }
-.profile-description { margin: 28px 0 0; text-align: left; color: var(--ink); }
+.profile-avatar { display: block; width: 144px; height: 144px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover; }
+.profile-name { max-width: 100%; margin: 0 auto 4px; font-size: 28px; font-weight: 650; line-height: 1.25; letter-spacing: -.025em; text-wrap: balance; }
+.profile-handle { display: inline-block; margin-top: 0; color: var(--link); font: 15px/1.6 ui-monospace, monospace; text-decoration: none; }
+.profile-handle:hover { text-decoration: underline; }
+.profile-description { margin: 24px 0 0; text-align: left; color: var(--ink); font-size: 16px; line-height: 1.8; }
 .eyebrow { margin: 0 0 12px; color: var(--accent); font: 700 14px/1.4 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-.section-heading h2 { margin: 0; font: 650 16px/1.4 system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.section-heading h2 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -.02em; }
 .section-heading a, .post-meta, .site-footer { font: 14px/1.5 system-ui, sans-serif; }
 .post-card { padding: 24px 0 25px; border-bottom: 1px solid var(--line); }
 .post-card h3 { margin: 0 0 7px; font-size: 23px; letter-spacing: -.02em; }
@@ -36,7 +41,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 .post-card h3 a:hover { color: var(--link); }
 .post-card > p { margin: 0 0 12px; color: #50545a; }
 .post-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); }
-.empty-state { color: var(--muted); }
+.empty-state { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
+#publicacoes { scroll-margin-top: 24px; }
 .article { max-width: 680px; margin: 0 auto; }
 .post-page .site-shell { --measure: 1040px; }
 .post-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 64px; }
@@ -77,9 +83,9 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 @media (max-width: 540px) {
   body { font-size: 16px; }
   .site-shell { width: min(100% - 32px, var(--measure)); }
-  main { padding: 38px 0 56px; }
+  main { padding: 24px 0 32px; }
   .home-profile { padding: 0 0 32px; }
-  .home-profile .profile-name { max-width: 310px; font-size: 25px; }
+  .home-profile .profile-name { max-width: 340px; font-size: 25px; }
   .site-footer { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {

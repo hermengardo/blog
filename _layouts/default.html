@@ -10,6 +10,12 @@
   <body{% if page.layout == 'post' %} class="post-page"{% endif %}>
     <a class="skip-link" href="#content">Ir para o conteúdo</a>
     <div class="site-shell">
+      <header class="site-header">
+        <nav aria-label="Navegação principal">
+          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Início</a>
+          <a href="{{ '/' | relative_url }}#publicacoes">Publicações</a>
+        </nav>
+      </header>
       <main id="content">{{ content }}</main>
       <footer class="site-footer">
         <span>© {{ 'now' | date: '%Y' }} {{ site.author.name }}</span>
