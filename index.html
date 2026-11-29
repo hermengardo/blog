@@ -10,14 +10,13 @@ description: "Graduando do 3º ano de Ciências Moleculares na USP. Pesquiso apl
 <section aria-labelledby="recentes">
   <div class="section-heading">
     <h2 id="recentes">Publicações</h2>
-    <a href="{{ '/archive/' | relative_url }}">Ver arquivo</a>
   </div>
 
   <div class="post-list">
     {% for post in paginator.posts %}
       {% include post-card.html post=post %}
     {% else %}
-      <p class="empty-state">Ainda não há textos publicados. Volte em breve.</p>
+      <p class="empty-state">Ainda não há publicações.</p>
     {% endfor %}
   </div>
 

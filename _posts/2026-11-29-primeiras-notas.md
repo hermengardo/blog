@@ -1,5 +1,6 @@
 ---
 layout: post
+published: false
 title: "Um espaço para pensar em público"
 description: "Uma breve apresentação do propósito deste blog e do tipo de nota que quero guardar por aqui."
 categories: [notas]

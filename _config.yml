@@ -1,5 +1,5 @@
-title: "Caderno"
-description: "Notas sobre machine learning, algoritmos e projetos em construção."
+title: "José Alexandre Soares de Oliveira"
+description: "Graduando em Ciências Moleculares na USP. Pesquisa em modelos de linguagem genômica no CEPID B3."
 url: "https://hermengardo.github.io"
 baseurl: "/blog"
 lang: pt-BR
@@ -9,7 +9,6 @@ permalink: /:categories/:title/
 paginate: 8
 paginate_path: "/page/:num/"
 plugins:
-  - jekyll-feed
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-paginate
