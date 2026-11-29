@@ -29,6 +29,7 @@ main { padding: 32px 0 40px; }
 .profile-name { max-width: 100%; margin: 0 auto 4px; font-size: 28px; font-weight: 650; line-height: 1.25; letter-spacing: -.025em; text-wrap: balance; }
 .profile-handle { display: inline-block; margin-top: 0; color: var(--link); font: 15px/1.6 ui-monospace, monospace; text-decoration: none; }
 .profile-handle:hover { text-decoration: underline; }
+.profile-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; row-gap: 4px; }
 .profile-description { margin: 24px 0 0; text-align: left; color: var(--ink); font-size: 16px; line-height: 1.8; }
 .eyebrow { margin: 0 0 12px; color: var(--accent); font: 700 14px/1.4 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 h1, h2, h3 { color: var(--ink); line-height: 1.2; }
@@ -78,6 +79,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
   .author-sidebar .profile { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 16px; max-width: 680px; margin: 0 auto; text-align: left; }
   .author-sidebar .profile-avatar { grid-row: 1 / 3; width: 64px; height: 64px; margin: 0; }
   .author-sidebar .profile-name { margin: 0; align-self: end; font-size: 18px; text-wrap: initial; }
+  .author-sidebar .profile-links { justify-content: flex-start; }
   .sticky-heading h1 { font-size: 28px; }
 }
 @media (max-width: 540px) {
