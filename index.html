@@ -1,0 +1,31 @@
+---
+layout: default
+---
+<section class="intro">
+  <p class="eyebrow">Caderno de estudos</p>
+  <h1>Olá, eu sou {{ site.author.name }}.</h1>
+  <p>{{ site.description }}</p>
+</section>
+
+<section aria-labelledby="recentes">
+  <div class="section-heading">
+    <h2 id="recentes">Textos recentes</h2>
+    <a href="{{ '/archive/' | relative_url }}">Ver arquivo</a>
+  </div>
+
+  <div class="post-list">
+    {% for post in paginator.posts %}
+      {% include post-card.html post=post %}
+    {% else %}
+      <p class="empty-state">Ainda não há textos publicados. Volte em breve.</p>
+    {% endfor %}
+  </div>
+
+  {% if paginator.total_pages > 1 %}
+    <nav class="pagination" aria-label="Paginação">
+      {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">← Mais novos</a>{% endif %}
+      <span>{{ paginator.page }} / {{ paginator.total_pages }}</span>
+      {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">Mais antigos →</a>{% endif %}
+    </nav>
+  {% endif %}
+</section>

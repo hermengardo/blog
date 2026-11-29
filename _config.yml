@@ -1,0 +1,27 @@
+title: "Caderno"
+description: "Notas sobre tecnologia, pesquisa e ideias em construção."
+url: "https://hermengardo.github.io"
+baseurl: "/blog"
+lang: pt-BR
+timezone: America/Sao_Paulo
+markdown: kramdown
+permalink: /:categories/:title/
+paginate: 8
+paginate_path: "/page/:num/"
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-paginate
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+
+author:
+  name: "Seu nome"
+  email: ""
+
+social:
+  github: "hermengardo"
