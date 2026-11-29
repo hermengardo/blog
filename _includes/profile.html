@@ -1,0 +1,9 @@
+<div class="profile">
+  <img class="profile-avatar" src="{{ site.author.avatar | relative_url }}" alt="Foto de {{ site.author.name | escape }}" width="144" height="144">
+  {% if include.home %}
+    <h1 class="profile-name">{{ site.author.name }}</h1>
+  {% else %}
+    <p class="profile-name">{{ site.author.name }}</p>
+  {% endif %}
+  <a class="profile-handle" href="https://github.com/{{ site.social.github }}">@{{ site.social.github }}</a>
+</div>

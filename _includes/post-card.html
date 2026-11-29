@@ -2,7 +2,7 @@
   <h3><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
   {% if include.post.description %}<p>{{ include.post.description }}</p>{% else %}<p>{{ include.post.excerpt | strip_html | truncate: 210 }}</p>{% endif %}
   <div class="post-meta">
-    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: '%d %b %Y' }}</time>
+    {% include date.html date=include.post.date %}
     {% if include.post.categories.size > 0 %}<span>·</span><span>{{ include.post.categories | join: ', ' }}</span>{% endif %}
   </div>
 </article>

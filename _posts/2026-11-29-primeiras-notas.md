@@ -4,7 +4,6 @@ title: "Um espaço para pensar em público"
 description: "Uma breve apresentação do propósito deste blog e do tipo de nota que quero guardar por aqui."
 categories: [notas]
 tags: [escrita, ideias]
-author: "Seu nome"
 ---
 
 Este blog começa como um caderno aberto: um lugar para registrar o que estou aprendendo, explicar ideias com calma e deixar referências que eu gostaria de reencontrar depois.

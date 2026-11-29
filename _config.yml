@@ -1,5 +1,5 @@
 title: "Caderno"
-description: "Notas sobre tecnologia, pesquisa e ideias em construção."
+description: "Notas sobre machine learning, algoritmos e projetos em construção."
 url: "https://hermengardo.github.io"
 baseurl: "/blog"
 lang: pt-BR
@@ -18,10 +18,15 @@ exclude:
   - Gemfile.lock
   - README.md
   - vendor
+  - bitmap.png
 
 author:
-  name: "Seu nome"
+  name: "José Alexandre Soares de Oliveira"
+  avatar: "/assets/images/avatar.jpg"
   email: ""
 
 social:
+  name: "José Alexandre Soares de Oliveira"
+  links:
+    - "https://github.com/hermengardo"
   github: "hermengardo"

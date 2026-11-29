@@ -5,6 +5,12 @@ permalink: /tags/
 ---
 {% assign tags = site.tags | sort %}
 <div class="tag-cloud">
-  {% for tag in tags %}<a id="{{ tag[0] | slugify }}" href="#{{ tag[0] | slugify }}">{{ tag[0] }} <span>{{ tag[1].size }}</span></a>{% endfor %}
+  {% for tag in tags %}<a href="#{{ tag[0] | slugify }}">{{ tag[0] }} <span>{{ tag[1].size }}</span></a>{% endfor %}
   {% if tags.size == 0 %}<p>Os temas dos textos aparecerão aqui.</p>{% endif %}
 </div>
+{% for tag in tags %}
+<section class="tag-section" id="{{ tag[0] | slugify }}">
+  <h2>{{ tag[0] }}</h2>
+  <ul>{% for post in tag[1] %}<li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>{% endfor %}</ul>
+</section>
+{% endfor %}

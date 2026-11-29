@@ -1,19 +1,22 @@
 ---
 layout: default
 ---
-<article class="article">
-  <header class="article-header">
-    <p class="eyebrow">{{ page.categories | join: ' · ' }}</p>
+<div class="post-layout">
+  <aside class="author-sidebar" aria-label="Sobre o autor">
+    {% include profile.html %}
+  </aside>
+  <article class="article post-article">
+  <header class="article-header sticky-heading">
     <h1>{{ page.title }}</h1>
-    <p class="article-deck">{{ page.description }}</p>
     <div class="post-meta">
-      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%d %b %Y' }}</time>
+      {% include date.html date=page.date %}
       <span>·</span><span>{{ page.content | number_of_words | divided_by: 220 | at_least: 1 }} min de leitura</span>
-      {% if page.author %}<span>·</span><span>{{ page.author }}</span>{% endif %}
     </div>
   </header>
+  {% if page.description %}<p class="article-deck">{{ page.description }}</p>{% endif %}
   <div class="prose">{{ content }}</div>
   {% if page.tags.size > 0 %}
     <footer class="article-tags">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</footer>
   {% endif %}
-</article>
+  </article>
+</div>
