@@ -6,6 +6,9 @@
     <meta name="theme-color" content="#ffffff">
     {% seo %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    {% if page.layout == 'post' %}
+      <script defer src="{{ '/assets/js/reading.js' | relative_url }}"></script>
+    {% endif %}
     {% if page.math %}
       <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script>
     {% endif %}
@@ -15,7 +18,16 @@
     <div class="site-shell">
       <header class="site-header">
         <nav aria-label="Navegação principal">
-          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Início</a>
+          <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>{% if page.layout == 'post' %}Voltar ao início{% else %}Início{% endif %}</a>
+          {% if page.layout == 'post' %}
+            <div class="reading-context" aria-hidden="true">
+              <img src="{{ site.author.avatar | relative_url }}" alt="" width="36" height="36">
+              <div class="reading-context-text">
+                <span class="reading-title">{{ page.title }}</span>
+                <span class="reading-date">{% include date.html date=page.date %}</span>
+              </div>
+            </div>
+          {% endif %}
           <a href="{{ '/' | relative_url }}#publicacoes">Publicações</a>
         </nav>
       </header>
