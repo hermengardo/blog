@@ -1,4 +1,13 @@
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/source-sans-3-400-normal.ttf") format("truetype"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/source-sans-3-600-normal.ttf") format("truetype"); }
+@font-face { font-family: "Source Sans 3"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/source-sans-3-700-normal.ttf") format("truetype"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/source-serif-4-400-normal.ttf") format("truetype"); }
+@font-face { font-family: "Source Serif 4"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/source-serif-4-600-normal.ttf") format("truetype"); }
+@font-face { font-family: "Source Serif 4"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/source-serif-4-400-italic.ttf") format("truetype"); }
+
 :root {
+  --sans: "Source Sans 3", system-ui, sans-serif;
+  --serif: "Source Serif 4", Georgia, serif;
   color-scheme: light;
   --paper: #ffffff;
   --ink: #202124;
@@ -11,7 +20,7 @@
 
 * { box-sizing: border-box; }
 html { background: var(--paper); scroll-behavior: smooth; }
-body { margin: 0; color: var(--ink); font: 17px/1.7 system-ui, -apple-system, "Segoe UI", sans-serif; }
+body { margin: 0; color: var(--ink); font: 18px/1.7 var(--sans); }
 a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--accent); }
 a:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
@@ -24,23 +33,23 @@ a:focus-visible { outline: 2px solid var(--link); outline-offset: 5px; }
 .site-header a:hover, .site-header a[aria-current="page"] { color: var(--ink); }
 main { padding: 32px 0 40px; }
 .home-profile { padding: 0 0 32px; }
-.profile { text-align: center; font-family: system-ui, sans-serif; }
+.profile { text-align: center; font-family: var(--sans); }
 .profile-avatar { display: block; width: 144px; height: 144px; margin: 0 auto 16px; border-radius: 50%; object-fit: cover; }
-.profile-name { max-width: 100%; margin: 0 auto 4px; font-size: 28px; font-weight: 650; line-height: 1.25; letter-spacing: -.025em; text-wrap: balance; }
-.profile-handle { display: inline-block; margin-top: 0; color: var(--link); font: 15px/1.6 ui-monospace, monospace; text-decoration: none; }
+.profile-name { max-width: 100%; margin: 0 auto 4px; font-size: 32px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+.profile-handle { display: inline-block; margin-top: 0; color: var(--link); font: 16px/1.6 var(--sans); text-decoration: none; }
 .profile-handle:hover { text-decoration: underline; }
 .profile-links { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 16px; row-gap: 4px; }
-.profile-description { margin: 24px 0 0; text-align: left; color: var(--ink); font-size: 16px; line-height: 1.8; }
+.profile-description { margin: 24px 0 0; text-align: justify; color: var(--ink); font: 18px/1.75 var(--serif); hyphens: auto; }
 .eyebrow { margin: 0 0 12px; color: var(--accent); font: 700 14px/1.4 system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
 h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; }
-.section-heading h2 { margin: 0; font-size: 24px; font-weight: 650; letter-spacing: -.02em; }
-.section-heading a, .post-meta, .site-footer { font: 14px/1.5 system-ui, sans-serif; }
+.section-heading h2 { margin: 0; font-size: 25px; font-weight: 600; letter-spacing: -.02em; }
+.section-heading a, .post-meta, .site-footer { font: 15px/1.5 var(--sans); }
 .post-card { padding: 24px 0 25px; border-bottom: 1px solid var(--line); }
 .post-card h3 { margin: 0 0 7px; font-size: 23px; letter-spacing: -.02em; }
 .post-card h3 a { color: var(--ink); text-decoration: none; }
 .post-card h3 a:hover { color: var(--link); }
-.post-card > p { margin: 0 0 12px; color: #50545a; }
+.post-card > p { margin: 0 0 12px; color: #50545a; font-family: var(--serif); }
 .post-meta { display: flex; flex-wrap: wrap; gap: 8px; color: var(--muted); }
 .empty-state { margin: 16px 0 0; color: var(--muted); font-size: 15px; }
 #publicacoes { scroll-margin-top: 24px; }
@@ -56,6 +65,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 .sticky-heading h1 { font-size: clamp(27px, 3.5vw, 38px); letter-spacing: -.035em; text-wrap: balance; }
 .post-article .prose :is(h2, h3, h4, [id]) { scroll-margin-top: 220px; }
 .article-deck { margin: 0 0 17px; color: var(--muted); font-size: 20px; line-height: 1.5; }
+.prose { font: 19px/1.8 var(--serif); overflow-wrap: break-word; }
+.prose :is(h1, h2, h3, h4) { font-family: var(--sans); }
 .prose h2 { margin: 2em 0 .65em; font-size: 29px; letter-spacing: -.025em; }
 .prose h3 { margin: 1.8em 0 .5em; font-size: 22px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1.25em; }
@@ -64,6 +75,10 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 .prose pre { overflow-x: auto; padding: 18px; border: 1px solid var(--line); border-radius: 5px; background: #f4f5f3; font-size: 14px; line-height: 1.55; }
 .prose pre code { padding: 0; background: none; }
 .prose img { max-width: 100%; height: auto; }
+.prose figure { margin: 24px 0; }
+.prose figure img { display: block; margin: 0 auto; }
+.math-block { overflow-x: auto; margin: 20px 0; }
+.prose mjx-container { max-width: 100%; }
 .article-tags, .tag-cloud { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 38px; }
 .article-tags a, .tag-cloud a { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font: 14px system-ui, sans-serif; text-decoration: none; }
 .tag-cloud span { color: var(--muted); }
@@ -87,7 +102,9 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
   .site-shell { width: min(100% - 32px, var(--measure)); }
   main { padding: 24px 0 32px; }
   .home-profile { padding: 0 0 32px; }
-  .home-profile .profile-name { max-width: 340px; font-size: 25px; }
+  .home-profile .profile-name { max-width: 340px; font-size: 28px; }
+  .profile-description { font-size: 17px; }
+  .prose { font-size: 18px; }
   .site-footer { flex-wrap: wrap; }
 }
 @media (prefers-reduced-motion: reduce) {
