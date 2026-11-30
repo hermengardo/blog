@@ -6,6 +6,18 @@
     <meta name="theme-color" content="#ffffff">
     {% seo %}
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    {% if page.binomial_animation %}
+      <link rel="stylesheet" href="{{ '/assets/css/binomial.css' | relative_url }}">
+      <script defer src="{{ '/assets/lib/d3/d3.min.js' | relative_url }}"></script>
+      <script defer src="{{ '/assets/js/binomial.js' | relative_url }}"></script>
+    {% endif %}
+    {% if page.rotas_animation %}
+      <link rel="stylesheet" href="{{ '/assets/css/rotas.css' | relative_url }}">
+      <script id="rotas-data" type="application/json">{{ site.data.rotas | jsonify }}</script>
+      <script defer src="{{ '/assets/lib/d3/d3.min.js' | relative_url }}"></script>
+      <script defer src="{{ '/assets/js/rotas-math.js' | relative_url }}"></script>
+      <script defer src="{{ '/assets/js/rotas.js' | relative_url }}"></script>
+    {% endif %}
     {% if page.layout == 'post' %}
       <script defer src="{{ '/assets/js/reading.js' | relative_url }}"></script>
     {% endif %}

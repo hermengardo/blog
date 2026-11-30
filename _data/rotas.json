@@ -1,0 +1,5 @@
+{
+  "players": ["Maria", "João", "Pedro", "Caio", "Luiz"],
+  "roles": ["Topo", "Meio", "Caçador", "Atirador", "Suporte"],
+  "values": [[21,34,42,30,25],[32,28,39,41,27],[19,40,27,36,32],[28,31,45,29,38],[35,26,33,43,24]]
+}

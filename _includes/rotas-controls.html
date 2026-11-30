@@ -1,0 +1,9 @@
+{% if include.scene == 'choice' %}
+<div class="rotas-controls rotas-choice-controls" hidden><button type="button" class="rotas-replay" aria-label="Repetir animação" title="Repetir animação">↻</button></div>
+{% else %}
+<div class="rotas-controls" hidden>
+  <button type="button" class="rotas-toggle" aria-label="Reproduzir animação" title="Reproduzir animação">
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="rotas-icon-play" d="M7 4 20 12 7 20Z" fill="currentColor"/><path class="rotas-icon-pause" d="M8 4V20M16 4V20" fill="none" stroke="currentColor" stroke-width="4" style="display:none"/></svg>
+  </button>
+</div>
+{% endif %}

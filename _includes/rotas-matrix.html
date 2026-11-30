@@ -1,0 +1,5 @@
+<figure class="rotas-demo rotas-matrix-demo" data-rotas="{{ include.scene }}" aria-label="{{ include.label }}">
+  {% if include.formula %}<div class="rotas-formula">\[{{ include.formula }}\]</div>{% endif %}
+  <div class="rotas-matrix-canvas"></div>
+  {% include rotas-controls.html scene=include.scene %}
+</figure>

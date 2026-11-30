@@ -1,0 +1,9 @@
+<figure class="binomial-animation" data-binomial="{{ include.scene }}" aria-label="{% if include.scene == 'two' %}Duas tentativas independentes: SS, SF, FS e FF{% elsif include.scene == 'general' %}De uma tentativa a n tentativas{% else %}A probabilidade de k sucessos em n tentativas{% endif %}">
+  <div class="binomial-motion"></div>
+  <div class="binomial-fallback">{% if include.scene == 'two' %}\[ (p+q)^2 = p^2 + 2pq + q^2 = 1 \]{% elsif include.scene == 'general' %}\[ (p+q)^n = p^n + \cdots + q^n = 1 \]{% else %}\[ P(X=k) = \binom{n}{k}p^kq^{n-k} \]{% endif %}</div>
+  <div class="binomial-controls" hidden>
+    <button type="button" class="binomial-toggle" aria-label="Reproduzir animação" title="Reproduzir animação">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="binomial-icon-play" d="M7 4 20 12 7 20Z" fill="currentColor"/><path class="binomial-icon-pause" d="M8 4V20M16 4V20" fill="none" stroke="currentColor" stroke-width="4" style="display:none"/></svg>
+    </button>
+  </div>
+</figure>

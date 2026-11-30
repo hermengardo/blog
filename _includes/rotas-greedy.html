@@ -1,0 +1,5 @@
+<figure class="rotas-demo" data-rotas="{{ include.scene | default: 'greedy' }}" aria-label="Desempatar rotas e refazer as escolhas">
+  <table class="rotas-choices"><thead><tr><th>Jogador</th><th>Rota</th><th>KDA</th></tr></thead><tbody>{% for player in site.data.rotas.players %}<tr><th scope="row">{{ player }}</th><td class="rotas-role"></td><td class="rotas-kda"></td></tr>{% endfor %}</tbody></table>
+  {% include rotas-controls.html scene="greedy" %}
+  <output class="rotas-status" aria-live="polite"></output>
+</figure>

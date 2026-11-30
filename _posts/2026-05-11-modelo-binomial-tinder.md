@@ -5,6 +5,7 @@ date: "2026-05-11T01:25:56+00:00"
 description: "Gosto bastante de pensar nos diferentes lugares em que modelos estatísticos se aplicam."
 source_url: "https://hermengardo.substack.com/p/probabilidade-de-sucesso-em-aplicativos"
 math: true
+binomial_animation: true
 ---
 
 Gosto bastante de pensar nos diferentes lugares em que modelos estatísticos se aplicam. Em geral, usamos modelos estatísticos para resolver problemas pontuais e ‘relevantes’, ao menos dado um certo contexto. Mas existem muitas outras coisas às quais prestamos pouca atenção, mas para as quais podemos usar modelos matemáticos para ganhar certa intuição.
@@ -45,9 +46,7 @@ $$
 
 Para a segunda tentativa, como os eventos são independentes, pela **regra do produto**, a probabilidade total será o produto entre a probabilidade da primeira tentativa e da segunda tentativa:
 
-$$
-\underbrace{(p+q)}_{\text{1ª tentativa}} \cdot \underbrace{(p+q)}_{\text{2ª tentativa}} = (p+q)^2 = p^2 + 2pq + q^2 = 1
-$$
+{% include binomial.html scene="two" %}
 
 Esta expansão faz sentido pois cada termo representa um evento possível:
 
@@ -59,9 +58,7 @@ Esta expansão faz sentido pois cada termo representa um evento possível:
 
 Generalizando esse princípio para n tentativas:
 
-$$
-\underbrace{(p+q)}_{\text{1ª tentativa}} \cdot \underbrace{(p+q)}_{\text{2ª tentativa}} \cdots \underbrace{(p+q)}_{\text{$n$-ésima tentativa}} = (p+q)^n = p^n + \cdots + q^n = 1
-$$
+{% include binomial.html scene="general" %}
 
 **Note que:**
 
@@ -97,9 +94,7 @@ $$
 
 E a probabilidade de obter exatamente k sucessos é dada por:
 
-$$
-P(X = k) = \binom{n}{k} p^k (1-p)^{n-k} = \binom{n}{k} p^k q^{n-k}
-$$
+{% include binomial.html scene="pmf" %}
 
 onde q = 1 - p é a probabilidade de fracasso.
 
@@ -133,23 +128,7 @@ $$
 X_{\text{homem}} \sim \text{Binomial}(n = 100,\ p = 0.006)
 $$
 
-![]({{ '/assets/images/posts/modelo-binomial.png' | relative_url }})
-
-### Como ler o gráfico:
-
-- O eixo vertical indica **a probabilidade de obter exatamente k _matches/correspondências_ em 100 _swipes_**. Por exemplo:
-
-  - **Para mulheres:** a probabilidade de obter exatamente 10 _matches_ em 100 _swipes_ é:
-
-    $$
-    P(X = 10) \approx 13\%
-    $$
-
-  - **Para homens:** a probabilidade de obter exatamente 2 _matches_ em 100 _swipes_ é P(X = 2) ou aproximadamente 10%.
-
-- **A distribuição para homens é concentrada próxima a zero** — isto significa que a maioria dos homens tem uma experiência semelhante no aplicativo (poucos ou nenhum _match_).
-
-- **Já a distribuição para mulheres é mais dispersa**, ou seja, a experiência varia mais: algumas conseguem poucos _matches_, outras conseguem muitos e a maioria fica em valores intermediários.
+{% include binomial-chart.html %}
 
 ## Recomendações:
 

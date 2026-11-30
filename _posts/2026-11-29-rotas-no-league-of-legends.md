@@ -7,6 +7,7 @@ categories: [matemática]
 tags: [otimização, algoritmo húngaro, League of Legends]
 permalink: /matematica/rotas-no-league-of-legends/
 math: true
+rotas_animation: true
 ---
 
 ## Um problema de otimização
@@ -54,15 +55,7 @@ Note que algumas rotas, como caçador e atirador, possuem mais de um jogador ót
 
 Aplicando esse procedimento, obtemos:
 
-| Jogador | Rota | KDA |
-| --- | --- | ---: |
-| **Maria** | Meio | 3,4 |
-| **João** | **Topo** | 3,2 |
-| **Pedro** | Meio | 4,0 |
-| **Caio** | **Caçador** | 4,5 |
-| **Luiz** | **Atirador** | 4,3 |
-
-Novamente, temos uma colisão de rotas. No entanto, nada impede que apliquemos mais uma vez o passo anterior, escolhendo o melhor jogador entre Maria e Pedro para a rota do meio.
+{% include rotas-greedy.html %}
 
 Ao final, temos uma configuração que define uma rota para cada jogador. Mas essa configuração é realmente a solução ótima? Esse método de escolha passo a passo gera o melhor resultado possível? A resposta, infelizmente, é não: o método apresentado não é o melhor método de escolher as rotas dos seus amigos. Para perceber isso, basta usarmos um contraexemplo. O KDA médio da configuração gerada por nossa estratégia é:
 
@@ -104,22 +97,11 @@ $$
 
 O algoritmo húngaro é um método de minimização de custos, mas o que queremos é maximizar a matriz $A$. Vamos a uma intuição: imagine que você quer maximizar o lucro de uma empresa, mas o algoritmo disponível minimiza custos. Se tratarmos o lucro como um custo negativo, minimizar esse “custo” é exatamente o mesmo que maximizar o lucro. Assim, usamos o fato de que maximizar uma função é equivalente a minimizar o seu oposto:
 
-$$
-\max [f(x)] = \min [-f(x)]
-$$
+{% include rotas-negation.html %}
 
 Isso gera um segundo problema: o algoritmo húngaro depende de que todos os valores da matriz sejam positivos. Nesse caso, se subtrairmos todos os valores do máximo da matriz $A$, teremos uma matriz positiva com mínimo em zero. Vamos definir uma nova matriz $C$, ou matriz de custo:
 
-$$
-C = \max(\mathbf{A}) - \mathbf{A} =
-\begin{bmatrix}
-2{,}4 & 1{,}1 & 0{,}3 & 1{,}5 & 2{,}0 \\
-1{,}3 & 1{,}7 & 0{,}6 & 0{,}4 & 1{,}8 \\
-2{,}6 & 0{,}5 & 1{,}8 & 0{,}9 & 1{,}3 \\
-1{,}7 & 1{,}4 & 0{,}0 & 1{,}6 & 0{,}7 \\
-1{,}0 & 1{,}9 & 1{,}2 & 0{,}2 & 2{,}1
-\end{bmatrix}
-$$
+{% include rotas-matrix.html scene="cost" label="Conversão de ganho para custo" formula="C_{ij}\leftarrow\max_{r,s} A_{rs}-A_{ij}" %}
 
 Não se perca nas operações: o nosso objetivo é transformar uma matriz de ganho em uma matriz de custos. Estamos interessados na relação entre os KDA dos jogadores e não nos seus valores absolutos.
 
@@ -133,39 +115,15 @@ então, quando minimizarmos a matriz de custo $C$, estaremos reciprocamente maxi
 
 O mínimo custo de uma linha é a melhor rota de um jogador considerado apenas localmente (ignorando os outros jogadores). Se subtrairmos esse valor mínimo de cada linha, geramos zeros que indicam os mínimos locais de cada jogador:
 
-$$
-C' = \begin{bmatrix}
-2{,}1 & 0{,}8 & 0 & 1{,}2 & 1{,}7 \\
-0{,}9 & 1{,}3 & 0{,}2 & 0 & 1{,}4 \\
-2{,}1 & 0 & 1{,}3 & 0{,}4 & 0{,}8 \\
-1{,}7 & 1{,}4 & 0 & 1{,}6 & 0{,}7 \\
-0{,}8 & 1{,}7 & 1{,}0 & 0 & 1{,}9
-\end{bmatrix}
-$$
+{% include rotas-matrix.html scene="rows" label="Redução por linhas" formula="\begin{aligned}m&\leftarrow\min_k C_{ik}\\C_{ij}&\leftarrow C_{ij}-m\end{aligned}" %}
 
 Agora, se subtrairmos o mínimo de cada coluna, teremos zeros que indicam os mínimos locais de cada rota:
 
-$$
-C'' = \begin{bmatrix}
-1{,}3 & 0{,}8 & 0 & 1{,}2 & 1{,}0 \\
-0{,}1 & 1{,}3 & 0{,}2 & 0 & 0{,}7 \\
-1{,}3 & 0 & 1{,}3 & 0{,}4 & 0{,}1 \\
-0{,}9 & 1{,}4 & 0 & 1{,}6 & 0 \\
-0 & 1{,}7 & 1{,}0 & 0 & 1{,}2
-\end{bmatrix}
-$$
+{% include rotas-matrix.html scene="columns" label="Redução por colunas" formula="\begin{aligned}m&\leftarrow\min_k C_{kj}\\C_{ij}&\leftarrow C_{ij}-m\end{aligned}" %}
 
 Subtraímos da matriz de custo o mínimo de cada linha e de cada coluna de forma a encontrar regiões de melhor escolha considerando tanto o melhor jogador em uma rota (coluna) quanto a melhor rota de cada jogador (linha). Isso gera automaticamente uma opção óbvia:
 
-$$
-C'' = \begin{bmatrix}
-1{,}3 & 0{,}8 & 0 & 1{,}2 & 1{,}0 \\
-0{,}1 & 1{,}3 & 0{,}2 & 0 & 0{,}7 \\
-1{,}3 & \mathbf{0} & 1{,}3 & 0{,}4 & 0{,}1 \\
-0{,}9 & 1{,}4 & 0 & 1{,}6 & 0 \\
-0 & 1{,}7 & 1{,}0 & 0 & 1{,}2
-\end{bmatrix}
-$$
+{% include rotas-matrix.html scene="choice" label="Pedro no meio" %}
 
 Esse zero em negrito indica que o jogador da terceira linha é o melhor na segunda rota isoladamente.
 

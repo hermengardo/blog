@@ -1,0 +1,44 @@
+.rotas-demo { position: relative; }
+.rotas-demo, .rotas-negation { --rotas-blue: #0072B2; --rotas-orange: #D55E00; }
+.prose figure.rotas-demo, .prose figure.rotas-negation { margin: 20px 0 26px; }
+.rotas-formula, .rotas-equation { font-size: 18px; text-align: center; }
+.rotas-formula:empty { display: none; }
+.prose .rotas-formula mjx-container[display="true"], .prose .rotas-equation mjx-container[display="true"] { margin: 8px 0; }
+.rotas-matrix-canvas > svg { display: block; width: 100%; max-width: 330px; margin: 0 auto; }
+.rotas-matrix-canvas .matrix-brackets { stroke: var(--ink); stroke-width: 1.4; fill: none; }
+.rotas-matrix-canvas .matrix-value { font: 19px var(--serif); paint-order: stroke; stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; }
+.rotas-matrix-canvas .matrix-operation { display: none; }
+.rotas-matrix-canvas .matrix-arithmetic { font: 23px var(--serif); fill: var(--ink); }
+.rotas-matrix-canvas .matrix-axis-arrow { font: 18px var(--sans); fill: var(--ink); }
+.rotas-matrix-canvas .matrix-minimum { font: 16px var(--sans); fill: var(--ink); }
+.rotas-matrix-canvas line { stroke-width: 1.3; }
+.prose table.rotas-choices { display: table; width: 100%; table-layout: fixed; margin: 8px 0; border-collapse: collapse; font: 15px/1.3 var(--sans); }
+.rotas-controls { position: absolute; top: 0; right: 0; display: flex; align-items: center; height: 32px; }
+.rotas-choice-controls { position: static; justify-content: flex-end; }
+.rotas-controls[hidden] { display: none; }
+.rotas-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; background: var(--paper); color: var(--rotas-blue); cursor: pointer; }
+.rotas-toggle:focus-visible, .rotas-replay:focus-visible { outline: 2px solid var(--rotas-blue); outline-offset: 2px; }
+.rotas-replay { flex: 0 0 32px; height: 32px; border: 0; background: none; color: var(--rotas-blue); font: 24px/1 var(--sans); cursor: pointer; visibility: hidden; }
+.rotas-status:empty { display: none; }
+.rotas-status { display: block; min-height: 26px; margin: 4px 0 0; font: 14px/1.5 var(--sans); text-align: left; }
+.prose .rotas-choices :is(td,th) { padding: 6px 8px; text-align: left; font-size: 16px; }
+.rotas-choices .is-winner .rotas-kda { text-decoration: underline; text-underline-offset: 4px; }
+.rotas-choices .is-loser .rotas-role .choices-old { text-decoration: line-through; }
+.rotas-choices .rotas-role, .rotas-choices .rotas-kda { position: relative; height: 34px; overflow: hidden; }
+.rotas-choices .choices-old, .rotas-choices .choices-new { position: absolute; top: 50%; left: 8px; right: 8px; }
+.rotas-curve > svg { display: block; width: 100%; }
+.rotas-curve text { fill: var(--ink); font: 13px var(--sans); }
+.rotas-curve .domain, .rotas-curve .tick line { stroke: var(--line); }
+.rotas-x { display: block; font: 15px var(--sans); }
+.rotas-x input { display: block; margin: 8px 0; }
+.rotas-curve-values { font: 15px var(--sans); }
+@media(max-width: 540px) {
+  .rotas-formula, .rotas-equation { font-size: 16px; }
+}
+@media print { .rotas-controls, .rotas-x input { display: none; } }
+
+[data-rotas="greedy"] .rotas-status { display: block; min-height: 26px; }
+
+[data-rotas="greedy"] { position: relative; padding-left: 22px; }
+.rotas-player-arrow { position: absolute; left: 0; font: 20px/24px var(--sans); color: var(--ink); }
+[data-rotas="greedy"] .rotas-status { min-height: 44px; }
