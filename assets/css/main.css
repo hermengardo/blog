@@ -81,7 +81,7 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 .prose h2 { margin: 32px 0 16px; font-size: 25px; letter-spacing: -.02em; }
 .prose h3 { margin: 24px 0 12px; font-size: 22px; }
 .prose p, .prose ul, .prose ol { margin: 0 0 20px; }
-.prose p { text-align: justify; hyphens: auto; }
+.prose :is(p, li) { text-align: justify; hyphens: auto; }
 .prose :is(ul, ol) { padding-left: 24px; }
 .prose li + li { margin-top: 8px; }
 .prose li > p { margin-bottom: 8px; }
@@ -94,6 +94,8 @@ h1, h2, h3 { color: var(--ink); line-height: 1.2; }
 .prose figure { margin: 24px 0; }
 .prose figure img { display: block; margin: 0 auto; }
 .math-block { overflow-x: auto; margin: 20px 0; }
+.prose table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; margin: 20px auto; border-collapse: collapse; font: 16px/1.5 var(--sans); }
+.prose :is(th, td) { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
 .prose mjx-container { max-width: 100%; }
 .post-article .prose mjx-container[display="true"] { display: block; overflow-x: auto; overflow-y: hidden; position: relative; padding: 4px 0; }
 .article-tags, .tag-cloud { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 38px; }
