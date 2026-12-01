@@ -42,3 +42,33 @@
 [data-rotas="greedy"] { position: relative; padding-left: 22px; }
 .rotas-player-arrow { position: absolute; left: 0; font: 20px/24px var(--sans); color: var(--ink); }
 [data-rotas="greedy"] .rotas-status { min-height: 44px; }
+
+.rotas-assignment .assignment-label, .rotas-hungarian .assignment-label { font: 14px var(--sans); fill: var(--ink); }
+.rotas-assignment .assignment-crosses line, .rotas-hungarian .assignment-crosses line { stroke: var(--rotas-orange); stroke-width: 1.5; }
+.rotas-assignment .assignment-candidate { fill: none; stroke: var(--rotas-orange); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.rotas-assignment .assignment-selected, .rotas-hungarian .assignment-selected { fill: none; stroke: var(--rotas-blue); stroke-width: 2; }
+.rotas-assignment-layout { display: grid; grid-template-columns: minmax(0, 330px) minmax(0, 1fr); gap: 32px; align-items: center; padding-top: 20px; }
+.prose table.rotas-assignment-table, .prose table.hungarian-table { margin: 0; }
+.rotas-assignment-table .assignment-role, .hungarian-table .assignment-role { color: var(--muted); }
+.rotas-assignment-table .is-assigned .assignment-role, .hungarian-table .is-assigned .assignment-role { color: var(--ink); }
+.rotas-assignment-table .is-current .assignment-role, .hungarian-table .is-current .assignment-role { color: var(--rotas-blue); font-weight: 600; }
+.hungarian-stage { position: relative; }
+.hungarian-steps .is-active { color: var(--rotas-blue); font-weight: 600; text-decoration: underline dashed; text-underline-offset: .2em; }
+.prose .hungarian-steps li { text-align: left; }
+.hungarian-active-axis { fill: rgb(0 114 178 / 7%); }
+.rotas-hungarian .assignment-label.is-marked { fill: var(--rotas-orange); font-weight: 600; }
+.hungarian-mark { stroke: var(--rotas-orange); stroke-width: 2; }
+.hungarian-minimum { fill: none; stroke: var(--rotas-orange); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.hungarian-arithmetic { font: 18px var(--serif); fill: var(--ink); }
+.rotas-tracking-canvas > svg { display: block; width: 100%; height: 260px; overflow: hidden; }
+.rotas-tracking-canvas text { font: 14px var(--sans); fill: var(--ink); }
+.tracking-trail { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.tracking-candidate { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 5; }
+.tracking-link { stroke-width: 1.5; stroke-dasharray: 4 5; }
+.tracking-detection { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.tracking-object circle { stroke: var(--paper); stroke-width: 2; }
+.tracking-object text { font-weight: 600; }
+@media (max-width: 540px) {
+  .rotas-assignment-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .prose table.rotas-assignment-table, .prose table.hungarian-table { width: 100%; max-width: 330px; margin: 0 auto; }
+}

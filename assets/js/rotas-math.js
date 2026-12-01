@@ -65,5 +65,76 @@
       return {row:r,col:c,value,previous,best,bestRow,bestCol};
     }));
   }
-  return {cost,rows,columns,greedy,greedyEvents,maximumEvents};
+  /* Augmenting paths resolve competing zeros without fixing a greedy choice. */
+  function zeroMatching(a){
+    const owners=Array(a.length).fill(-1),assignment=Array(a.length).fill(-1);
+    function augment(row,seen){
+      for(let col=0;col<a.length;col++){
+        if(a[row][col]!==0||seen.has(col))continue;
+        seen.add(col);
+        if(owners[col]<0||augment(owners[col],seen)){owners[col]=row;return true;}
+      }
+      return false;
+    }
+    a.forEach((_,row)=>augment(row,new Set()));
+    owners.forEach((row,col)=>{if(row>=0)assignment[row]=col;});
+    return assignment;
+  }
+  function hungarianEvents(a){
+    const n=a.length;
+    if(!n||a.some(row=>row.length!==n||row.some(value=>!Number.isFinite(value))))throw new Error('A matriz de custos deve ser quadrada e finita.');
+    const values=a.map(row=>row.slice()),events=[];
+    let assignment=Array(n).fill(-1),markedRows=new Set(),markedCols=new Set(),coverRows=[],coverCols=[];
+    function emit(kind,step,extra={}){
+      events.push({kind,step,values:values.map(row=>row.slice()),assignment:assignment.slice(),
+        markedRows:[...markedRows],markedCols:[...markedCols],coverRows:coverRows.slice(),coverCols:coverCols.slice(),...extra});
+    }
+    emit('start','rows');
+    for(let row=0;row<n;row++){
+      const amount=Math.min(...values[row]);emit('row-minimum','rows',{row,amount});
+      values[row]=values[row].map(value=>value-amount);emit('row-reduce','rows',{row,amount});
+    }
+    for(let col=0;col<n;col++){
+      const amount=Math.min(...values.map(row=>row[col]));emit('column-minimum','columns',{col,amount});
+      values.forEach(row=>{row[col]-=amount;});emit('column-reduce','columns',{col,amount});
+    }
+    while(true){
+      markedRows=new Set();markedCols=new Set();coverRows=[];coverCols=[];
+      const matching=zeroMatching(values);assignment=Array(n).fill(-1);emit('match-start','match');
+      matching.forEach((col,row)=>{if(col>=0){assignment[row]=col;emit('assign','match',{row,col});}});
+      if(assignment.every(col=>col>=0)){emit('done','done');return events;}
+      assignment.forEach((col,row)=>{if(col<0){markedRows.add(row);emit('mark-free-row','mark-rows',{row});}});
+      let changed=true;
+      while(changed){
+        changed=false;
+        for(const row of markedRows)for(let col=0;col<n;col++){
+          if(values[row][col]===0&&!markedCols.has(col)){
+            markedCols.add(col);changed=true;emit('mark-column','mark-columns',{col});
+          }
+        }
+        assignment.forEach((col,row)=>{
+          if(markedCols.has(col)&&!markedRows.has(row)){
+            markedRows.add(row);changed=true;emit('mark-assigned-row','mark-assigned',{row});
+          }
+        });
+      }
+      coverRows=Array.from({length:n},(_,row)=>row).filter(row=>!markedRows.has(row));coverCols=[...markedCols];
+      emit('cover','cover');
+      const amount=Math.min(...values.flatMap((row,r)=>row.filter((_,col)=>markedRows.has(r)&&!markedCols.has(col))));
+      emit('minimum','minimum',{amount});
+      for(const row of markedRows){values[row]=values[row].map(value=>value-amount);emit('subtract','subtract',{row,amount});}
+      for(const col of markedCols){values.forEach(row=>{row[col]+=amount;});emit('add','add',{col,amount});}
+      emit('repeat','repeat');
+    }
+  }
+  function trackingFrames(frames){
+    let positions=frames[0].map(point=>point.slice());
+    return frames.map((detections,index)=>{
+      const costs=index?positions.map(point=>detections.map(next=>Math.round(1000*Math.hypot(next[0]-point[0],next[1]-point[1])))):null;
+      const assignment=index?hungarianEvents(costs).at(-1).assignment:positions.map((_,i)=>i);
+      positions=assignment.map(col=>detections[col].slice());
+      return {positions,detections:detections.map(point=>point.slice()),assignment,costs};
+    });
+  }
+  return {cost,rows,columns,greedy,greedyEvents,maximumEvents,zeroMatching,hungarianEvents,trackingFrames};
 });

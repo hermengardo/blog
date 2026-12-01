@@ -1,4 +1,4 @@
-# Blog de José Alexandre Soares de Oliveira
+# Logs
 
 Blog pessoal em Jekyll, com perfil e publicações.
 
@@ -13,12 +13,8 @@ bundle exec jekyll serve
 
 Abra `http://127.0.0.1:4000/blog/`.
 
-## Personalizar
+## Publicação
 
-- Ajuste `title`, `description`, `url`, `baseurl` e `author` em `_config.yml`.
-- Troque o texto de apresentação em `index.html`.
-- Publique novos artigos como `_posts/AAAA-MM-DD-titulo.md` com front matter YAML.
-- O artigo de exemplo está marcado com `published: false` e não aparece no site.
-- Edite cores, tipografia e largura em `assets/css/main.css`.
+Site: <https://hermengardo.github.io/blog/>.
 
-Para publicar em `https://hermengardo.github.io/blog`, mantenha `baseurl: "/blog"`. Para um repositório `hermengardo.github.io`, use `baseurl: ""`.
+O workflow `.github/workflows/pages.yml` compila o Jekyll e publica no GitHub Pages a cada push na branch `master`. Também é possível iniciá-lo manualmente pela aba Actions do GitHub.

@@ -52,7 +52,7 @@ Esta expansão faz sentido pois cada termo representa um evento possível:
 
 1. **Primeiro termo (o quadrado de p):** probabilidade de ter sucesso nas duas tentativas. Como cada tentativa é independente, a probabilidade é o produto p com ele mesmo. Note que existe apenas uma forma de ter dois sucessos em duas tentativas: (SS), o que explica o coeficiente 1 para esse termo.
 
-2. **Segundo termo (2pq)**: probabilidade de ter exatamente um sucesso e um fracasso. Existem duas formas disso acontecer: sucesso na primeira e fracasso na segunda (SF) ou fracasso na primeira e sucesso na segunda (FS). Cada forma tem probabilidade pq = qp, portanto o total é pq + qp = 2pq.
+2. **Segundo termo (2pq)**: probabilidade de ter exatamente um sucesso e um fracasso. Existem duas formas disso acontecer: sucesso na primeira e fracasso na segunda (SF) ou fracasso na primeira e sucesso na segunda (FS). Cada forma tem probabilidade $pq = qp$, portanto o total é $pq + qp = 2pq$.
 
 3. **Terceiro termo (o quadrado de q)**: probabilidade de ter fracasso nas duas tentativas. Como cada tentativa é independente, a probabilidade é o produto q com ele mesmo.
 
@@ -68,7 +68,7 @@ Generalizando esse princípio para n tentativas:
 
 - As probabilidades intermediárias resultam das diferentes **combinações** de sequências possíveis, como (S, S, F, …, F), (F, S, S, …, F), (F, F, S, …, F), etc. O número de formas de obter cada combinação determina o coeficiente de cada termo.
 
-Perceba que a forma pela qual encontramos a probabilidade foi expandindo o binômio (p + q) elevado ao número de tentativas. Para binômios de grau baixo (quadrado, cubo, etc.), costumamos usar os produtos notáveis vistos no ensino médio. Contudo, para binômios de grau mais alto, os matemáticos desenvolveram uma fórmula geral chamada **Binômio de Newton**:
+Perceba que a forma pela qual encontramos a probabilidade foi expandindo o binômio $(p + q)$ elevado ao número de tentativas. Para binômios de grau baixo (quadrado, cubo, etc.), costumamos usar os produtos notáveis vistos no ensino médio. Contudo, para binômios de grau mais alto, os matemáticos desenvolveram uma fórmula geral chamada **Binômio de Newton**:
 
 $$
 (p+q)^n = \sum_{k=0}^{n} \binom{n}{k} p^k q^{n-k}
@@ -76,15 +76,15 @@ $$
 
 Onde:
 
-- n é o número de tentativas.
+- $n$ é o número de tentativas.
 
-- k é o número de sucessos em n tentativas.
+- $k$ é o número de sucessos em n tentativas.
 
-- A combinatória conta o número de formas distintas de obter k sucessos em n tentativas.
+- $A$ combinatória conta o número de formas distintas de obter k sucessos em n tentativas.
 
-- p elevado a k é a probabilidade de k sucessos.
+- $p^k$ é a probabilidade de $k$ sucessos.
 
-- q elevado a (n - k) é probabilidade recíproca de fracassos.
+- $q^{(n - k)}$ é probabilidade de $(n-k)$ fracassos.
 
 Quando aplicada ao contexto da estatística e probabilidade, chamamos essa fórmula de **Distribuição Binomial** ou **Modelo Binomial de Probabilidade**. Se X representa o número de sucessos em n tentativas independentes, cada uma com probabilidade p de sucesso, dizemos que:
 
@@ -96,15 +96,11 @@ E a probabilidade de obter exatamente k sucessos é dada por:
 
 {% include binomial.html scene="pmf" %}
 
-onde q = 1 - p é a probabilidade de fracasso.
+onde $q = 1 - p$ é a probabilidade de fracasso. O coeficiente binomial conta quantas sequências diferentes de k sucessos e (n-k) fracassos existem, enquanto p e q calculam a probabilidade de cada sequência específica ocorrer.
 
-**Interpretação:**
+# Aplicando:
 
-- O coeficiente binomial conta quantas sequências diferentes de k sucessos e (n-k) fracassos existem, enquanto p e q calculam a probabilidade de cada sequência específica ocorrer.
-
-### Aplicando:
-
-Usando informações sobre [a taxa de correspondência](https://resourcera.com/data/social/tinder-users/) para homens e mulheres no Tinder, vamos estimar as seguintes probabilidades:
+Alguns sites possuem informações sobre [a taxa de correspondência](https://resourcera.com/data/social/tinder-users/) para homens e mulheres no Tinder. Não sei o quão confiáveis são essas informações, mas usemos inicialmente:
 
 $$
 P(\text{Sucesso} \mid \text{Mulher}) = 10\% = 0.10
@@ -128,7 +124,15 @@ $$
 X_{\text{homem}} \sim \text{Binomial}(n = 100,\ p = 0.006)
 $$
 
+Podemos variar o número de tentativas e as probabilidades de sucesso para homens e mulheres para verificar como as distribuições mudam:
+
 {% include binomial-chart.html %}
+
+# **Como ler o gráfico:**
+
+O eixo vertical indica a probabilidade de obter exatamente $k$ matches/correspondências em 100 swipes. Escolher uma das caixinhas te dá a probabilidade naquele ponto $P(X = k)$ (ou probabilidade de ter exatamente $k$ sucessos), enquanto somar todas as caixinhas à esquerda de uma caixa te dá a probabilidade acumulada $P(X < k)$ (ou probabilidade de ter menos que $k$ sucessos).
+
+Uma distribuição concentrada perto de zero significa que os usuários desse grupo têm uma experiência semelhante no aplicativo (poucos ou nenhum match). Já uma distribuição espalhada indica uma experiência mais heterogênea: algumas pessoas com poucos matches, outras com muitos e a maioria em valores intermediários.
 
 ## Recomendações:
 

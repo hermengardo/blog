@@ -3,5 +3,4 @@ _site/
 .sass-cache/
 .bundle/
 vendor/
-Gemfile.lock
 .DS_Store

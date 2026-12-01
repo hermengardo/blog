@@ -12,7 +12,7 @@
   function controls(root,count,render,milliseconds=1200){
     const button=root.querySelector('.rotas-toggle,.rotas-replay');
     const replayOnly=button.classList.contains('rotas-replay');
-    const state={root,started:false,playing:false,progress:0,raf:0};scenes.push(state);
+    const state={root,viewport:root.querySelector('.hungarian-stage')||root,started:false,playing:false,progress:0,raf:0};scenes.push(state);
     function updateButton(){
       root.dataset.playing=String(state.playing);
       if(replayOnly){button.style.visibility=state.progress===1?'visible':'hidden';return;}
@@ -44,6 +44,126 @@
   }
   document.querySelectorAll('[data-rotas]').forEach(root=>{
     const kind=root.dataset.rotas,status=root.querySelector('.rotas-status');
+    if(kind==='tracking'){
+      const frames=M.trackingFrames(data.tracking),colors=[blue,orange],canvas=root.querySelector('.rotas-tracking-canvas');
+      const svg=d3.select(canvas).append('svg').attr('role','img').attr('aria-label',root.getAttribute('aria-label'));
+      const frameLabel=svg.append('text').attr('class','tracking-frame').attr('x',0).attr('y',20);
+      const trails=svg.append('g').selectAll('path').data([0,1]).join('path').attr('class','tracking-trail').attr('stroke',i=>colors[i]);
+      const pairs=[{track:0,col:0},{track:0,col:1},{track:1,col:0},{track:1,col:1}];
+      const candidates=svg.append('g').selectAll('line').data(pairs).join('line').attr('class','tracking-candidate');
+      const links=svg.append('g').selectAll('line').data([0,1]).join('line').attr('class','tracking-link').attr('stroke',i=>colors[i]);
+      const previousDots=svg.append('g').selectAll('circle').data([0,1]).join('circle').attr('class','tracking-previous').attr('r',5).attr('fill',i=>colors[i]);
+      const detections=svg.append('g').selectAll('circle').data([0,1]).join('circle').attr('class','tracking-detection').attr('r',8);
+      const dots=svg.append('g').selectAll('g').data([0,1]).join('g').attr('class','tracking-object');
+      dots.append('circle').attr('r',8).attr('fill',i=>colors[i]);
+      dots.append('text').attr('x',-13).attr('y',-13).text(i=>i===0?'A':'B');
+      let progress=0;
+      function render(p){
+        progress=p;
+        const width=Math.max(240,canvas.clientWidth),height=260;
+        const x=value=>24+value/640*(width-48),y=value=>42+value/240*190;
+        svg.attr('viewBox',`0 0 ${width} ${height}`);
+        const position=p*(frames.length-1),index=Math.min(frames.length-2,Math.floor(position));
+        const t=p===1?1:position-index,current=frames[index],next=frames[index+1];
+        const move=d3.easeCubicInOut(Math.max(0,Math.min(1,(t-.35)/.55)));
+        const fade=Math.max(0,Math.min(1,(1-t)/.15));
+        const heads=current.positions.map((point,i)=>point.map((value,axis)=>value+(next.positions[i][axis]-value)*move));
+        const path=d3.line().x(point=>x(point[0])).y(point=>y(point[1]));
+        root.dataset.frame=move===1?index+2:index+1;root.dataset.assignment=next.assignment.join(',');
+        root.dataset.phase=p===1?'done':t<.15?'detect':t<.35?'associate':'move';
+        frameLabel.text(`Frame ${root.dataset.frame} / ${frames.length}`);
+        trails.attr('d',i=>path([...frames.slice(0,index+1).map(frame=>frame.positions[i]),heads[i]]));
+        candidates.attr('x1',d=>x(current.positions[d.track][0])).attr('y1',d=>y(current.positions[d.track][1]))
+          .attr('x2',d=>x(next.detections[d.col][0])).attr('y2',d=>y(next.detections[d.col][1]))
+          .attr('opacity',t>.08&&t<.35?.35:0);
+        links.attr('x1',i=>x(current.positions[i][0])).attr('y1',i=>y(current.positions[i][1]))
+          .attr('x2',i=>x(next.positions[i][0])).attr('y2',i=>y(next.positions[i][1]))
+          .attr('opacity',t>=.2?fade:0);
+        previousDots.attr('cx',i=>x(current.positions[i][0])).attr('cy',i=>y(current.positions[i][1])).attr('opacity',.3*fade);
+        detections.attr('cx',i=>x(next.detections[i][0])).attr('cy',i=>y(next.detections[i][1]))
+          .attr('opacity',t>.03?fade:0);
+        dots.attr('transform',i=>`translate(${x(heads[i][0])},${y(heads[i][1])})`);
+      }
+      controls(root,frames.length,render,850);
+      new ResizeObserver(()=>render(progress)).observe(canvas);
+      return;
+    }
+    if(kind==='hungarian'){
+      const initial=[[4,1,3],[2,0,5],[3,2,2]],events=M.hungarianEvents(initial);
+      const agents=['A','B','C'],tasks=['I','II','III'];
+      const tableRows=[...root.querySelectorAll('.hungarian-table tbody tr')];
+      const steps=[...root.querySelectorAll('[data-hungarian-step]')];
+      const left=65,top=47,cw=75,ch=44,right=left+3*cw,bottom=top+3*ch;
+      const svg=d3.select(root.querySelector('.rotas-matrix-canvas')).append('svg')
+        .attr('viewBox','0 0 330 224').attr('role','img').attr('aria-label','Matriz de custos. Linhas A, B e C. Colunas I, II e III.');
+      const active=svg.append('rect').attr('class','hungarian-active-axis');
+      svg.append('path').attr('class','matrix-brackets').attr('d',`M${left-4},${top-4}h-8V${bottom+4}h8M${right+4},${top-4}h8V${bottom+4}h-8`);
+      const rowLabels=svg.append('g').selectAll('text').data(agents).join('text').attr('class','assignment-label')
+        .attr('x',left-25).attr('y',(_,r)=>top+(r+.5)*ch+5).attr('text-anchor','middle').text(d=>d);
+      const colLabels=svg.append('g').selectAll('text').data(tasks).join('text').attr('class','assignment-label')
+        .attr('x',(_,c)=>left+(c+.5)*cw).attr('y',top-18).attr('text-anchor','middle').text(d=>d);
+      const rowMarks=svg.append('g').selectAll('line').data(agents).join('line').attr('class','hungarian-mark')
+        .attr('x1',left-33).attr('x2',left-17).attr('y1',(_,r)=>top+(r+.5)*ch+10).attr('y2',(_,r)=>top+(r+.5)*ch+10);
+      const colMarks=svg.append('g').selectAll('line').data(tasks).join('line').attr('class','hungarian-mark')
+        .attr('x1',(_,c)=>left+(c+.5)*cw-10).attr('x2',(_,c)=>left+(c+.5)*cw+10).attr('y1',top-12).attr('y2',top-12);
+      const covers=svg.append('g').attr('class','assignment-crosses');
+      const entries=initial.flatMap((values,r)=>values.map((_,c)=>({r,c})));
+      const groups=svg.append('g').selectAll('g').data(entries).join('g')
+        .attr('transform',d=>`translate(${left+(d.c+.5)*cw},${top+(d.r+.5)*ch})`);
+      groups.append('rect').attr('class','hungarian-minimum').attr('x',-16).attr('y',-15).attr('width',32).attr('height',29);
+      groups.append('text').attr('class','matrix-value hungarian-old').attr('text-anchor','middle');
+      groups.append('text').attr('class','matrix-value hungarian-new').attr('text-anchor','middle');
+      const selected=svg.append('g').selectAll('circle').data(entries).join('circle').attr('class','assignment-selected')
+        .attr('cx',d=>left+(d.c+.5)*cw).attr('cy',d=>top+(d.r+.5)*ch).attr('r',16);
+      const arithmetic=svg.append('text').attr('class','hungarian-arithmetic').attr('x',165).attr('y',213).attr('text-anchor','middle');
+      controls(root,events.length,p=>{
+        const position=p*(events.length-1),index=Math.min(events.length-1,Math.floor(position));
+        const event=events[index],previous=events[Math.max(0,index-1)],t=d3.easeCubicInOut(position-index);
+        root.dataset.event=event.kind;root.dataset.eventIndex=index;root.dataset.step=event.step;
+        steps.forEach(step=>{
+          const current=step.dataset.hungarianStep===event.step;
+          step.classList.toggle('is-active',current);
+          if(current)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current');
+        });
+        const hasRow=event.row!==undefined,hasCol=event.col!==undefined;
+        active.attr('opacity',hasRow||hasCol?1:0)
+          .attr('x',hasRow?left:left+(event.col||0)*cw).attr('y',hasRow?top+event.row*ch:top)
+          .attr('width',hasRow?3*cw:cw).attr('height',hasRow?ch:3*ch);
+        rowLabels.classed('is-marked',(_,r)=>event.markedRows.includes(r));
+        colLabels.classed('is-marked',(_,c)=>event.markedCols.includes(c));
+        rowMarks.attr('opacity',(_,r)=>event.markedRows.includes(r)?1:0);
+        colMarks.attr('opacity',(_,c)=>event.markedCols.includes(c)?1:0);
+        const lines=[...event.coverRows.map(row=>({axis:'row',index:row})),...event.coverCols.map(col=>({axis:'col',index:col}))];
+        covers.selectAll('line').data(lines,d=>`${d.axis}-${d.index}`).join('line')
+          .attr('x1',d=>d.axis==='row'?left-12:left+(d.index+.5)*cw)
+          .attr('x2',d=>d.axis==='row'?right+12:left+(d.index+.5)*cw)
+          .attr('y1',d=>d.axis==='row'?top+(d.index+.5)*ch:top-4)
+          .attr('y2',d=>d.axis==='row'?top+(d.index+.5)*ch:bottom+4);
+        groups.select('.hungarian-old').text(d=>previous.values[d.r][d.c])
+          .attr('y',d=>6-(previous.values[d.r][d.c]!==event.values[d.r][d.c]?12*t:0))
+          .attr('opacity',d=>previous.values[d.r][d.c]!==event.values[d.r][d.c]?1-t:1);
+        groups.select('.hungarian-new').text(d=>event.values[d.r][d.c]).attr('y',18-12*t)
+          .attr('opacity',d=>previous.values[d.r][d.c]!==event.values[d.r][d.c]?t:0);
+        groups.select('.hungarian-minimum').attr('opacity',d=>{
+          if(event.kind==='minimum')return !event.coverRows.includes(d.r)&&!event.coverCols.includes(d.c)&&event.values[d.r][d.c]===event.amount?1:0;
+          if(event.kind==='row-minimum')return d.r===event.row&&event.values[d.r][d.c]===event.amount?1:0;
+          if(event.kind==='column-minimum')return d.c===event.col&&event.values[d.r][d.c]===event.amount?1:0;
+          return 0;
+        });
+        selected.attr('opacity',d=>event.assignment[d.r]===d.c?1:0);
+        tableRows.forEach((row,r)=>{
+          const cell=row.querySelector('.assignment-role'),col=event.assignment[r],task=col>=0?tasks[col]:'—';
+          if(cell.textContent!==task)cell.textContent=task;
+          row.classList.toggle('is-assigned',col>=0);row.classList.toggle('is-current',event.kind==='assign'&&event.row===r);
+        });
+        let operation='';
+        if(event.kind==='minimum')operation=`m = ${event.amount}`;
+        else if(event.kind.endsWith('minimum'))operation=`min(${hasRow?agents[event.row]:tasks[event.col]}) = ${event.amount}`;
+        else if(['row-reduce','column-reduce','subtract','add'].includes(event.kind))operation=`${hasRow?agents[event.row]:tasks[event.col]} ${event.kind==='add'?'+':'−'} ${event.amount}`;
+        arithmetic.text(operation);
+      },550);
+      return;
+    }
     if(kind==='greedy'){
       const events=M.greedyEvents(A),rows=[...root.querySelectorAll('tbody tr')];
       const arrow=d3.select(root).append('span').attr('class','rotas-player-arrow').attr('aria-hidden','true').text('→');
@@ -89,6 +209,59 @@
           d3.select(cell).select('.choices-new').style('opacity',0);
         }));
       },Math.min(18000,(events.length-1)*450));
+      return;
+    }
+    if(kind==='assignment'){
+      const assignment=M.zeroMatching(D),events=[],choices=Array(A.length).fill(-1);
+      const tableRows=[...root.querySelectorAll('.rotas-assignment-table tbody tr')];
+      const emit=(kind,row=-1,col=-1,contenders=[])=>events.push({kind,row,col,contenders,choices:choices.slice()});
+      emit('start');
+      // Start with Pedro, continuing the preceding scene, then free Caio for support.
+      for(const row of [2,0,3,1,4]){
+        const col=assignment[row];
+        if(col<0)continue;
+        const contenders=D.map((values,r)=>choices[r]<0&&values[col]===0?r:-1).filter(r=>r>=0);
+        if(contenders.length>1)emit('collision',row,col,contenders);
+        emit('inspect',row,col);
+        choices[row]=col;emit('select',row,col);
+      }
+      emit('done');
+      const left=68,top=46,cw=49,ch=33,right=left+5*cw,bottom=top+5*ch;
+      const svg=d3.select(root.querySelector('.rotas-matrix-canvas')).append('svg')
+        .attr('viewBox','0 0 330 224').attr('role','img').attr('aria-label',root.getAttribute('aria-label'));
+      const entries=D.flatMap((values,r)=>values.map((value,c)=>({r,c,value})));
+      svg.append('path').attr('class','matrix-brackets').attr('d',`M${left-3},${top-3}h-6V${bottom+3}h6M${right+3},${top-3}h6V${bottom+3}h-6`);
+      svg.append('g').selectAll('text').data(players).join('text').attr('class','assignment-label')
+        .attr('x',left-15).attr('y',(_,r)=>top+(r+.5)*ch+5).attr('text-anchor','end').text(d=>d);
+      svg.append('g').selectAll('text').data(['Topo','Meio','Caça','Atir.','Sup.']).join('text').attr('class','assignment-label')
+        .attr('x',(_,c)=>left+(c+.5)*cw).attr('y',top-15).attr('text-anchor','middle').text(d=>d);
+      const crosses=svg.append('g').attr('class','assignment-crosses');
+      const groups=svg.append('g').selectAll('g').data(entries).join('g')
+        .attr('transform',d=>`translate(${left+(d.c+.5)*cw},${top+(d.r+.5)*ch})`);
+      groups.append('circle').attr('class','assignment-candidate').attr('r',13);
+      groups.append('text').attr('class','matrix-value').attr('text-anchor','middle').attr('y',6).text(d=>d.value===0?'0':number(d.value));
+      const circles=svg.append('g').selectAll('circle').data(entries).join('circle').attr('class','assignment-selected')
+        .attr('cx',d=>left+(d.c+.5)*cw).attr('cy',d=>top+(d.r+.5)*ch).attr('r',13);
+      controls(root,events.length,p=>{
+        const position=p*(events.length-1),index=Math.min(events.length-1,Math.floor(position));
+        const event=events[index],previous=events[Math.max(0,index-1)],t=d3.easeCubicInOut(position-index);
+        const selected=event.choices.flatMap((col,row)=>col>=0?[{row,col}]:[]);
+        root.dataset.event=event.kind;root.dataset.eventIndex=index;
+        groups.attr('opacity',d=>event.choices[d.r]===d.c?1:selected.some(s=>s.row===d.r||s.col===d.c)?.25:1);
+        groups.select('.assignment-candidate').attr('opacity',d=>event.kind==='collision'&&d.c===event.col&&event.contenders.includes(d.r)||event.kind==='inspect'&&d.r===event.row&&d.c===event.col?1:0);
+        circles.attr('opacity',d=>event.choices[d.r]===d.c?(previous.choices[d.r]===d.c?1:t):0);
+        crosses.selectAll('line').data(selected.flatMap(s=>[{...s,axis:'row'},{...s,axis:'col'}]),d=>`${d.row}-${d.axis}`).join('line')
+          .attr('x1',d=>d.axis==='row'?left-8:left+(d.col+.5)*cw)
+          .attr('y1',d=>d.axis==='row'?top+(d.row+.5)*ch:top-3)
+          .attr('x2',d=>d.axis==='row'?left-8+(right-left+16)*(previous.choices[d.row]>=0?1:t):left+(d.col+.5)*cw)
+          .attr('y2',d=>d.axis==='row'?top+(d.row+.5)*ch:top-3+(bottom-top+6)*(previous.choices[d.row]>=0?1:t));
+        tableRows.forEach((row,r)=>{
+          const cell=row.querySelector('.assignment-role'),col=event.choices[r],role=col>=0?roles[col]:'—';
+          if(cell.textContent!==role)cell.textContent=role;
+          row.classList.toggle('is-assigned',col>=0);
+          row.classList.toggle('is-current',event.kind==='select'&&event.row===r);
+        });
+      },750);
       return;
     }
     const maximum=Math.max(...A.flat());
@@ -191,14 +364,14 @@
   });
   function startVisible(){
     if(!pointer||pointer.y<innerHeight*.3||pointer.y>innerHeight*.7)return;
-    scenes.forEach(s=>{const r=s.root.getBoundingClientRect();if(!s.started&&r.top<innerHeight*.7&&r.bottom>innerHeight*.3)s.play();});
+    scenes.forEach(s=>{const r=s.viewport.getBoundingClientRect();if(!s.started&&r.top<innerHeight*.7&&r.bottom>innerHeight*.3)s.play();});
   }
   document.addEventListener('pointermove',e=>{pointer={y:e.clientY};startVisible();},{passive:true});
   const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
-    const scene=scenes.find(s=>s.root===e.target);
+    const scene=scenes.find(s=>s.viewport===e.target);
     if(e.isIntersecting&&!scene.started){if(matchMedia('(pointer: coarse)').matches)scene.play();else startVisible();}
   }),{rootMargin:'-30% 0px -30% 0px'});
-  scenes.forEach(s=>observer.observe(s.root));
+  scenes.forEach(s=>observer.observe(s.viewport));
 
   document.querySelectorAll('[data-rotas-negation]').forEach(root=>{
     const canvas=root.querySelector('.rotas-curve'),svg=d3.select(canvas).append('svg').attr('role','img').attr('aria-label','f(x) = 4 − x² tem máximo 4 em x = 0. −f(x) = x² − 4 tem mínimo −4 no mesmo x.');

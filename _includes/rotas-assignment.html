@@ -1,0 +1,10 @@
+<figure class="rotas-demo rotas-assignment" data-rotas="assignment" aria-label="Escolher cinco zeros sem repetir jogador ou rota">
+  <div class="rotas-assignment-layout">
+    <div class="rotas-matrix-canvas"></div>
+    <table class="rotas-choices rotas-assignment-table" aria-label="Rotas atribuídas">
+      <thead><tr><th scope="col">Jogador</th><th scope="col">Rota</th></tr></thead>
+      <tbody>{% for player in site.data.rotas.players %}<tr><th scope="row">{{ player }}</th><td class="assignment-role" aria-live="polite">—</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  {% include rotas-controls.html scene="assignment" %}
+</figure>

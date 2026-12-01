@@ -1,0 +1,30 @@
+<div class="rotas-demo rotas-hungarian" data-rotas="hungarian" aria-label="Exemplo completo do algoritmo húngaro com três agentes e três tarefas">
+  <ol class="hungarian-steps">
+    <li><span data-hungarian-step="rows">Subtraia de cada entrada o mínimo de sua linha.</span></li>
+    <li><span data-hungarian-step="columns">Subtraia de cada entrada o mínimo de sua coluna.</span></li>
+    <li><span data-hungarian-step="match">Encontre o maior conjunto de zeros sem repetir linha ou coluna. Se todos os agentes receberem tarefas, vá para o passo 6.</span></li>
+    <li>Se faltarem atribuições, gere novos zeros:
+      <ol type="a">
+        <li><span data-hungarian-step="mark-rows">Marque as linhas sem atribuição.</span></li>
+        <li><span data-hungarian-step="mark-columns">Marque as colunas com zeros nas linhas marcadas.</span></li>
+        <li><span data-hungarian-step="mark-assigned">Marque as linhas com atribuições nas colunas marcadas. Repita os dois últimos passos até não haver novas marcações.</span></li>
+        <li><span data-hungarian-step="cover">Trace linhas sobre as linhas não marcadas e as colunas marcadas.</span></li>
+        <li><span data-hungarian-step="minimum">Encontre o menor valor não coberto pelos traços.</span></li>
+        <li><span data-hungarian-step="subtract">Subtraia esse valor de cada entrada das linhas marcadas.</span></li>
+        <li><span data-hungarian-step="add">Some o mesmo valor a cada entrada das colunas marcadas.</span></li>
+      </ol>
+    </li>
+    <li><span data-hungarian-step="repeat">Apague as marcações e volte ao passo 3.</span></li>
+    <li><span data-hungarian-step="done">Fim.</span></li>
+  </ol>
+  <figure class="hungarian-stage">
+    <div class="rotas-assignment-layout">
+      <div class="rotas-matrix-canvas"></div>
+      <table class="rotas-choices hungarian-table" aria-label="Tarefas atribuídas">
+        <thead><tr><th scope="col">Agente</th><th scope="col">Tarefa</th></tr></thead>
+        <tbody>{% assign agents = 'A,B,C' | split: ',' %}{% for agent in agents %}<tr><th scope="row">{{ agent }}</th><td class="assignment-role" aria-live="polite">—</td></tr>{% endfor %}</tbody>
+      </table>
+    </div>
+    {% include rotas-controls.html scene="hungarian" %}
+  </figure>
+</div>
