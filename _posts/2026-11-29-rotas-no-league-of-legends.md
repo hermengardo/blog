@@ -3,7 +3,7 @@ layout: "post"
 title: "Como usar a matemática para escolher a posição de jogadores em uma partida de League of Legends"
 date: "2026-11-29T18:00:00-03:00"
 description: "Como transformar a escolha de rotas em um problema de otimização e resolvê-lo com o algoritmo húngaro."
-categories: [matemática]
+categories: [otimização]
 tags: [otimização, algoritmo húngaro, League of Legends]
 permalink: /matematica/rotas-no-league-of-legends/
 math: true
